@@ -69,7 +69,7 @@ jobs:
         run: |
           pip3 install -r requirements.txt
       - name: Install Sonar Build Wrapper
-        uses: SonarSource/sonarqube-scan-action/install-build-wrapper@v8
+        uses: SonarSource/sonarqube-scan-action/install-build-wrapper@v9
       - name: defconfig
         run: |
           defconfig configs/nucleo_u5a5_autotest_framac_defconfig
@@ -95,7 +95,7 @@ jobs:
           build-wrapper-linux-x86-64 --out-dir ${{ env.BUILD_WRAPPER_OUT_DIR }} ninja -C builddir kernel/sentry-kernel.elf proof_coverage
       - name: SonarQube Scan
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        uses: SonarSource/sonarqube-scan-action@v8
+        uses: SonarSource/sonarqube-scan-action@v9
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         with:
